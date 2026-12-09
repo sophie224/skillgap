@@ -1,8 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 
-// Sidebar on the left, the current page on the right.
-// On small screens the sidebar stacks on top.
 export function AppLayout() {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">

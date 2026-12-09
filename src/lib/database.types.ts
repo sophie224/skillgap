@@ -1,8 +1,3 @@
-// TypeScript types for the database in supabase/migrations.
-// Written to match what `npx supabase gen types typescript` produces.
-// Once your Supabase project exists, regenerate this file with:
-//   npx supabase gen types typescript --project-id <your-project-id> > src/lib/database.types.ts
-
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type SkillImportance = 'required' | 'nice_to_have'
@@ -107,5 +102,4 @@ export type Database = {
   }
 }
 
-// Shortcut: Row<'jobs'> is one row of the jobs table.
 export type Row<T extends keyof Database['public']['Tables']> = Database['public']['Tables'][T]['Row']

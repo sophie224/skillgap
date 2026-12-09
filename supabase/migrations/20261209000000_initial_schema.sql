@@ -1,20 +1,7 @@
--- SkillGap: initial database schema
--- Run this in Supabase: Dashboard -> SQL Editor -> paste -> Run
--- (or with the Supabase CLI: `supabase db push`).
-
--- ============================================================
--- 1. TYPES
--- ============================================================
-
 create type public.skill_importance as enum ('required', 'nice_to_have');
 create type public.roadmap_status   as enum ('active', 'completed', 'archived');
 create type public.task_kind        as enum ('course', 'video', 'article', 'docs', 'exercise', 'project', 'quiz');
 
--- ============================================================
--- 2. TABLES
--- ============================================================
-
--- One row per user. Created automatically on sign-up (trigger below).
 create table public.profiles (
   id            uuid primary key references auth.users (id) on delete cascade,
   full_name     text,
@@ -23,7 +10,6 @@ create table public.profiles (
   created_at    timestamptz not null default now()
 );
 
--- Shared catalog of skills (React, SQL, Docker...). Everyone can read it.
 create table public.skills (
   id         bigint generated always as identity primary key,
   name       text not null unique,
@@ -32,7 +18,6 @@ create table public.skills (
   created_at timestamptz not null default now()
 );
 
--- How good the user is at each skill, 0-100.
 create table public.user_skills (
   user_id    uuid   not null references public.profiles (id) on delete cascade,
   skill_id   bigint not null references public.skills (id) on delete cascade,
@@ -41,7 +26,6 @@ create table public.user_skills (
   primary key (user_id, skill_id)
 );
 
--- A job posting the user pasted in.
 create table public.jobs (
   id          uuid primary key default gen_random_uuid(),
   user_id     uuid not null references public.profiles (id) on delete cascade,
@@ -52,7 +36,6 @@ create table public.jobs (
   created_at  timestamptz not null default now()
 );
 
--- Skills a job asks for, and how much.
 create table public.job_skills (
   job_id         uuid   not null references public.jobs (id) on delete cascade,
   skill_id       bigint not null references public.skills (id) on delete cascade,
@@ -61,7 +44,6 @@ create table public.job_skills (
   primary key (job_id, skill_id)
 );
 
--- A learning plan built for one job.
 create table public.roadmaps (
   id            uuid primary key default gen_random_uuid(),
   user_id       uuid not null references public.profiles (id) on delete cascade,
@@ -72,7 +54,6 @@ create table public.roadmaps (
   created_at    timestamptz not null default now()
 );
 
--- Week 1, Week 2... of a roadmap. Each week focuses on one skill.
 create table public.roadmap_weeks (
   id          uuid primary key default gen_random_uuid(),
   roadmap_id  uuid not null references public.roadmaps (id) on delete cascade,
@@ -82,7 +63,6 @@ create table public.roadmap_weeks (
   unique (roadmap_id, week_number)
 );
 
--- The to-do items inside a week.
 create table public.tasks (
   id           uuid primary key default gen_random_uuid(),
   week_id      uuid not null references public.roadmap_weeks (id) on delete cascade,
@@ -94,7 +74,6 @@ create table public.tasks (
   completed_at timestamptz
 );
 
--- One row each time the user studies. Feeds the heatmap and the streak.
 create table public.activity_log (
   id      bigint generated always as identity primary key,
   user_id uuid not null references public.profiles (id) on delete cascade,
@@ -103,16 +82,11 @@ create table public.activity_log (
   minutes smallint not null default 0
 );
 
--- Indexes for the queries the app runs most.
 create index jobs_user_id_idx           on public.jobs (user_id, created_at desc);
 create index roadmaps_user_id_idx       on public.roadmaps (user_id, status);
 create index roadmap_weeks_roadmap_idx  on public.roadmap_weeks (roadmap_id, week_number);
 create index tasks_week_id_idx          on public.tasks (week_id, position);
 create index activity_log_user_day_idx  on public.activity_log (user_id, day);
-
--- ============================================================
--- 3. NEW USER -> PROFILE
--- ============================================================
 
 create function public.handle_new_user()
 returns trigger
@@ -130,10 +104,6 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- ============================================================
--- 4. ROW LEVEL SECURITY: each user sees only their own data
--- ============================================================
-
 alter table public.profiles      enable row level security;
 alter table public.skills        enable row level security;
 alter table public.user_skills   enable row level security;
@@ -147,7 +117,6 @@ alter table public.activity_log  enable row level security;
 create policy "read own profile"   on public.profiles for select to authenticated using (id = (select auth.uid()));
 create policy "update own profile" on public.profiles for update to authenticated using (id = (select auth.uid())) with check (id = (select auth.uid()));
 
--- Skills catalog: anyone signed in can read and add skills (no update/delete).
 create policy "read skills" on public.skills for select to authenticated using (true);
 create policy "add skills"  on public.skills for insert to authenticated with check (true);
 
@@ -179,12 +148,6 @@ create policy "own tasks" on public.tasks for all to authenticated
 create policy "own activity" on public.activity_log for all to authenticated
   using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 
--- ============================================================
--- 5. VIEWS AND FUNCTIONS the frontend calls
--- ============================================================
-
--- Per job and skill: what the job needs vs. what the user has.
--- security_invoker = the view respects the RLS policies above.
 create view public.job_skill_gaps
 with (security_invoker = true) as
 select
@@ -200,7 +163,6 @@ join public.jobs   j on j.id = js.job_id
 join public.skills s on s.id = js.skill_id
 left join public.user_skills us on us.skill_id = js.skill_id and us.user_id = j.user_id;
 
--- Match score for a job, 0-100. Required skills count twice as much.
 create function public.job_match_score(p_job_id uuid)
 returns smallint
 language sql stable security invoker set search_path = ''
@@ -213,7 +175,6 @@ as $$
   where g.job_id = p_job_id;
 $$;
 
--- Current streak: days in a row (ending today or yesterday) with activity.
 create function public.current_streak()
 returns integer
 language sql stable security invoker set search_path = ''
@@ -230,7 +191,6 @@ as $$
   select coalesce((select len from runs where last_day >= current_date - 1 order by last_day desc limit 1), 0)::int;
 $$;
 
--- Mark a task done (or undone) and log the study time, in one call.
 create function public.complete_task(p_task_id uuid, p_done boolean default true)
 returns void
 language plpgsql security invoker set search_path = ''
@@ -257,9 +217,13 @@ begin
 end;
 $$;
 
--- ============================================================
--- 6. STARTER SKILLS
--- ============================================================
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.job_match_score(uuid), public.current_streak(), public.complete_task(uuid, boolean) to authenticated;
+
+revoke execute on function public.job_match_score(uuid), public.current_streak(), public.complete_task(uuid, boolean) from public, anon;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
 
 insert into public.skills (name, slug, category) values
   ('React',            'react',            'frontend'),

@@ -1,19 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 
-/* Design tokens from the SkillGap mockup. Use them as bg-ink, text-lime, etc. */
 @theme {
   --font-sans: 'Manrope', system-ui, sans-serif;
 
-  --color-ink: #0b2a1c; /* dark green: sidebar, buttons, headings */
-  --color-ink-soft: #1f4433; /* active sidebar item */
-  --color-muted: #5b6b60; /* secondary text */
-  --color-canvas: #f3f4ef; /* page background */
-  --color-lime: #c9f27b; /* highlight on dark */
+  --color-ink: #0b2a1c;
+  --color-ink-soft: #1f4433;
+  --color-muted: #5b6b60;
+  --color-canvas: #f3f4ef;
+  --color-lime: #c9f27b;
 
-  --color-have: #6cc04a; /* skills you have / done */
-  --color-learning: #e9a93b; /* in progress */
-  --color-gap: #e07a4f; /* missing skills */
+  --color-have: #6cc04a;
+  --color-learning: #e9a93b;
+  --color-gap: #e07a4f;
 }
 
 body {

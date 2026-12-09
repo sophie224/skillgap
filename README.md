@@ -15,7 +15,7 @@ plan to close the gap.
 
 ```bash
 npm install
-cp .env.example .env   # then add your Supabase URL and anon key
+cp .env.example .env   # then add your Supabase URL and publishable key
 npm run dev
 ```
 

@@ -3,7 +3,6 @@ type Props = {
   description: string
 }
 
-// Temporary page until each screen is built in a later step.
 export function PlaceholderPage({ title, description }: Props) {
   return (
     <div className="flex flex-col gap-3">
