@@ -1,0 +1,74 @@
+# Database and data API
+
+There is **no separate backend server**. The React app talks straight to
+Supabase, which gives us:
+
+- **Postgres**: the tables below (`supabase/migrations/…_initial_schema.sql`)
+- **An automatic REST API** over those tables, used through `@supabase/supabase-js`
+- **Row Level Security (RLS)**: rules inside Postgres so each user can only
+  read and write their own rows. This is what keeps the data safe, even though
+  the browser talks to the database directly.
+
+## Tables
+
+```
+auth.users (Supabase) ──1:1── profiles
+                                  │
+         ┌──────────────┬─────────┴───────┬──────────────┐
+    user_skills        jobs            roadmaps       activity_log
+         │               │                 │
+         │          job_skills       roadmap_weeks
+         │               │                 │
+         └──── skills ───┘               tasks
+           (shared catalog)
+```
+
+| Table | What it stores |
+|---|---|
+| `profiles` | One per user: name, target role, minutes per day. Created automatically on sign-up. |
+| `skills` | Shared list of skills (React, SQL, Docker…). 20 starter skills included. |
+| `user_skills` | Your level (0–100) for each skill. |
+| `jobs` | Job postings you pasted. |
+| `job_skills` | Skills each job asks for, required level, and *required* or *nice to have*. |
+| `roadmaps` | A learning plan for a job. |
+| `roadmap_weeks` | Week 1, 2, 3… each focused on one skill. |
+| `tasks` | To-dos in a week (course, video, exercise…), with minutes and a done time. |
+| `activity_log` | One row each time you study. Powers the streak and heatmap. |
+
+## Views and functions
+
+| Name | Type | Returns |
+|---|---|---|
+| `job_skill_gaps` | view | Per job and skill: required level, your level, and the gap |
+| `job_match_score(job_id)` | function | Match % for a job. Required skills count double. |
+| `current_streak()` | function | Days in a row you studied |
+| `complete_task(task_id, done)` | function | Ticks a task and logs the study time in one call |
+
+## Data API (`src/lib/api.ts`)
+
+Pages call these functions. They never use `supabase` directly.
+
+| Function | Used on | Supabase call |
+|---|---|---|
+| `getProfile()` / `updateProfile()` | Settings, greeting | `profiles` select / update |
+| `listSkills()` | Skill pickers | `skills` select |
+| `getMySkills()` / `setMySkillLevel()` | My skills | `user_skills` select / upsert |
+| `listJobs()` / `getJob()` | Saved jobs | `jobs` select |
+| `createJob(job, skills)` / `deleteJob()` | Analyze a job | `jobs` + `job_skills` insert |
+| `getJobSkillGaps(jobId)` | Dashboard arcs, Skill detail | `job_skill_gaps` view |
+| `getJobMatchScore(jobId)` | Dashboard readiness | `rpc('job_match_score')` |
+| `getActiveRoadmap()` | Dashboard, Roadmap | `roadmaps` with weeks and tasks nested |
+| `createRoadmap(…)` | After analyzing a job | `roadmaps` + `roadmap_weeks` + `tasks` insert |
+| `setTaskDone(taskId, done)` | Task checkboxes | `rpc('complete_task')` |
+| `getStreak()` | Streak card | `rpc('current_streak')` |
+| `getActivity(fromDay)` | Heatmap | `activity_log` select |
+
+Coming in step 5: an **Edge Function** `analyze-job` (TypeScript, runs on
+Supabase) that reads a job description and returns the skills it asks for.
+
+## Tested
+
+The migration was run on a local Postgres with Supabase-style `auth` stubs and
+checked with two users: gaps, match score (55% for the test job), streak and
+task completion work, and the second user could see none of the first user's
+data. Inserting into another user's roadmap was blocked by RLS.
