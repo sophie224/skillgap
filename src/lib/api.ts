@@ -115,11 +115,21 @@ export async function createRoadmap(input: { title: string; jobId?: string; dail
       .single(),
   )
 
-  for (const [index, week] of input.weeks.entries()) {
+  try {
+    await insertWeeks(roadmap.id, input.weeks)
+  } catch (err) {
+    await supabase.from('roadmaps').delete().eq('id', roadmap.id)
+    throw err
+  }
+  return roadmap
+}
+
+async function insertWeeks(roadmapId: string, weeks: NewWeek[]) {
+  for (const [index, week] of weeks.entries()) {
     const savedWeek = unwrap(
       await supabase
         .from('roadmap_weeks')
-        .insert({ roadmap_id: roadmap.id, week_number: index + 1, skill_id: week.skillId, title: week.title })
+        .insert({ roadmap_id: roadmapId, week_number: index + 1, skill_id: week.skillId, title: week.title })
         .select()
         .single(),
     )
@@ -138,7 +148,6 @@ export async function createRoadmap(input: { title: string; jobId?: string; dail
       )
     }
   }
-  return roadmap
 }
 
 export async function setTaskDone(taskId: string, done: boolean) {
@@ -189,4 +198,8 @@ export async function analyzeJob(text: string): Promise<JobAnalysis> {
   }
   if (!data) throw new Error('The analysis came back empty.')
   return data
+}
+
+export async function archiveOtherRoadmaps(keepRoadmapId: string) {
+  unwrap(await supabase.from('roadmaps').update({ status: 'archived' }).eq('status', 'active').neq('id', keepRoadmapId))
 }

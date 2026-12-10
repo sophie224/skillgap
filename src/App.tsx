@@ -7,6 +7,7 @@ import { AnalyzePage } from './pages/AnalyzePage'
 import { DashboardPage } from './pages/DashboardPage'
 import { LoginPage } from './pages/LoginPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
+import { RoadmapPage } from './pages/RoadmapPage'
 import { SignUpPage } from './pages/SignUpPage'
 
 export default function App() {
@@ -21,7 +22,7 @@ export default function App() {
           <Route element={<RequireAuth />}>
             <Route element={<AppLayout />}>
               <Route index element={<DashboardPage />} />
-              <Route path="roadmap" element={<PlaceholderPage title="Roadmap" description="Your week-by-week learning plan." />} />
+              <Route path="roadmap" element={<RoadmapPage />} />
               <Route path="skills" element={<PlaceholderPage title="Skills" description="Your level vs. what jobs need." />} />
               <Route path="jobs" element={<PlaceholderPage title="Jobs" description="Jobs you saved and analyzed." />} />
               <Route path="analyze" element={<AnalyzePage />} />

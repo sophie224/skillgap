@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import { Card } from '../components/Card'
+import { PageError } from '../components/PageError'
 import { DashboardEmpty } from '../components/dashboard/DashboardEmpty'
-import { DashboardError } from '../components/dashboard/DashboardError'
 import { DashboardHeader } from '../components/dashboard/DashboardHeader'
 import { DashboardSkeleton } from '../components/dashboard/DashboardSkeleton'
 import { RadarLegend } from '../components/dashboard/RadarLegend'
@@ -18,7 +18,7 @@ export function DashboardPage() {
   const { state, reload, toggleTask, taskError, pendingIds } = useDashboard(searchParams.get('job'))
 
   if (state.status === 'loading') return <DashboardSkeleton />
-  if (state.status === 'error') return <DashboardError message={state.message} onRetry={reload} />
+  if (state.status === 'error') return <PageError title="Could not load your dashboard" message={state.message} onRetry={reload} />
 
   const { data } = state
   if (!data.target) return <DashboardEmpty firstName={data.firstName} />

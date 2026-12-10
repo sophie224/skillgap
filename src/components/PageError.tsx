@@ -1,7 +1,7 @@
-export function DashboardError({ message, onRetry }: { message: string; onRetry: () => void }) {
+export function PageError({ title, message, onRetry }: { title: string; message: string; onRetry: () => void }) {
   return (
     <div role="alert" className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-3xl border border-line bg-surface p-10 text-center">
-      <h1 className="font-display text-2xl font-semibold">Could not load your dashboard</h1>
+      <h1 className="font-display text-2xl font-semibold">{title}</h1>
       <p className="text-sm text-muted">{message}</p>
       <button
         type="button"

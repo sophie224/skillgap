@@ -59,6 +59,7 @@ Pages call these functions. They never use `supabase` directly.
 | `getJobMatchScore(jobId)` | Dashboard readiness | `rpc('job_match_score')` |
 | `getActiveRoadmap()` | Dashboard, Roadmap | `roadmaps` with weeks and tasks nested |
 | `analyzeJob(text)` | Analyze a job | Edge Function `analyze-job` (skills found + where they appear) |
+| `createRoadmap(input)` / `archiveOtherRoadmaps(id)` | Roadmap builder | `roadmaps` + `roadmap_weeks` + `tasks` insert (removed again if a part fails), old active ones archived |
 | `getJobsWithScores(limit)` | Dashboard saved jobs | latest `jobs` + `job_skill_gaps` + `rpc('job_match_score')` per job |
 | `createRoadmap(…)` | After analyzing a job | `roadmaps` + `roadmap_weeks` + `tasks` insert |
 | `setTaskDone(taskId, done)` | Task checkboxes | `rpc('complete_task')` |
