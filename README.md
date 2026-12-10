@@ -43,6 +43,14 @@ Deploy it once, and again after every change to the file. Either:
 - **CLI:** `brew install supabase/tap/supabase`, `supabase login`, then
   `supabase functions deploy analyze-job --project-ref <your-project-ref>`.
 
+## Deploy on Vercel
+
+1. On vercel.com, import the GitHub repository. Vercel reads `vercel.json` (Vite, `npm run build`, output `dist`).
+2. Add the environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (same values as `.env`).
+3. Deploy. Then in Supabase, **Authentication → URL Configuration**, set the Vercel address as the Site URL and add `https://<your-app>.vercel.app/**` to the Redirect URLs.
+
+`vercel.json` sends every path to `index.html`, so reloading a page like `/roadmap` works.
+
 ## Demo data
 
 Until you can analyze jobs in the app, you can fill your own account with sample data to see the dashboard:
