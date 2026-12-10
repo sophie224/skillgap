@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { SignOutButton } from './SignOutButton'
 
 const links = [
   { to: '/', label: 'Dashboard' },
@@ -21,13 +22,15 @@ export function Sidebar() {
           end={link.to === '/'}
           className={({ isActive }) =>
             `flex min-h-11 items-center rounded-xl px-3 text-[15px] font-semibold transition-colors ${
-              isActive ? 'bg-ink-soft text-lime' : 'text-[#c3d0c7] hover:bg-ink-soft/60 hover:text-white'
+              isActive ? 'bg-ink-soft text-lime' : 'text-on-ink-muted hover:bg-ink-soft/60 hover:text-white'
             }`
           }
         >
           {link.label}
         </NavLink>
       ))}
+
+      <SignOutButton />
     </nav>
   )
 }
