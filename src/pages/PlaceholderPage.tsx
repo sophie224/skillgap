@@ -6,7 +6,7 @@ type Props = {
 export function PlaceholderPage({ title, description }: Props) {
   return (
     <div className="flex flex-col gap-3">
-      <h1 className="text-4xl font-extrabold tracking-tight">{title}</h1>
+      <h1 className="font-display text-4xl font-semibold tracking-tight">{title}</h1>
       <p className="text-muted">{description}</p>
     </div>
   )

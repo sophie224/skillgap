@@ -32,15 +32,19 @@ Before saying a step is done, `npm run build` and `npm run lint` must pass.
 - **No comments in code.** Write clear names instead.
 - Pages never call `supabase` directly. All data access goes through functions in `src/lib/api.ts`, which use `unwrap` / `unwrapMaybe` for errors.
 - Database types are in `src/lib/database.types.ts`. Keep them in sync with the SQL when the schema changes.
-- Use the Tailwind theme colors from `src/index.css` (`ink`, `ink-soft`, `muted`, `canvas`, `lime`, `have`, `learning`, `gap`). Do not invent new hex colors in components.
-- Font is Manrope. Rounded cards (`rounded-2xl`), soft look, like the mockup.
+- Look: **"Night Shift"**, dark only. Use the Tailwind theme colors from `src/index.css`: `canvas` (page), `surface` (cards), `raised` (inputs, rows), `line`, `line-strong`, `fg` (text), `muted`, `danger`, `success`. Do not invent new hex colors in components.
+- Color meaning is fixed everywhere: **`you` (orange) = the user's level / what they have**, **`need` (blue, often dashed) = what the job needs / a gap**. The main button is `bg-you text-canvas`.
+- Fonts: `font-display` (Unbounded) for page titles and big headings, `font-sans` (Inter) for text, `font-mono` (JetBrains Mono) for every number, score and date label.
+- Cards: `rounded-3xl border border-line bg-surface`. Navigation is a top bar, not a sidebar.
 - One component per file, named exports (except `App`). Pages in `src/pages/`, shared parts in `src/components/`.
 - Keep it simple: no new libraries unless I agree first.
 
 ## Design reference
 
-The "SkillGap Mockup" artifact (desktop web version): https://claude.ai/artifact/S5AtduLJMmQWE5pcFnFvfQ
-Read it with the artifacts tools before building or changing a page, and match its layout.
+The "SkillGap new look" canvas (Night Shift): https://claude.ai/artifact/2AjrmwZ3L1dgpgxNkzCMGL
+It has the Dashboard (`project/Main.dc.html`) and Analyze a job / Posting X-ray (`project/Analyze.dc.html`) screens.
+Read it with the artifacts tools (`list_files`, `read_file`) before building or changing a page, and match its layout and style.
+The old "SkillGap Mockup" (green and lime, sidebar) is out of date: do not follow its colors or layout.
 
 ## Database
 

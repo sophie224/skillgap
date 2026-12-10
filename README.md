@@ -32,7 +32,7 @@ src/
   auth/                Login state shared with the whole app (AuthProvider, useAuth)
   components/
     auth/              Login and sign up parts, route guards
-    layout/            Sidebar and page layout
+    layout/            Top bar, account menu and page layout
   lib/
     supabase.ts        Supabase client
     auth.ts            Sign up, log in, sign out

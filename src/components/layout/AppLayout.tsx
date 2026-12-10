@@ -1,11 +1,11 @@
 import { Outlet } from 'react-router-dom'
-import { Sidebar } from './Sidebar'
+import { TopBar } from './TopBar'
 
 export function AppLayout() {
   return (
-    <div className="flex min-h-screen flex-col md:flex-row">
-      <Sidebar />
-      <main className="min-w-0 flex-1 px-5 py-8 md:px-10">
+    <div className="flex min-h-screen flex-col">
+      <TopBar />
+      <main className="mx-auto w-full max-w-[1360px] flex-1 px-5 py-8 md:px-10 md:py-9">
         <Outlet />
       </main>
     </div>

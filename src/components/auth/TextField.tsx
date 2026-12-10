@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes } from 'react'
 
 type Props = InputHTMLAttributes<HTMLInputElement> & {
+  id: string
   label: string
 }
 
@@ -12,7 +13,7 @@ export function TextField({ label, id, ...inputProps }: Props) {
       </label>
       <input
         id={id}
-        className="min-h-12 rounded-xl border border-ink/15 bg-canvas px-4 text-[15px] font-medium text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-ink focus:ring-2 focus:ring-lime"
+        className="min-h-12 rounded-xl border border-line-strong bg-raised px-4 text-[15px] font-medium text-fg outline-none transition-colors placeholder:text-muted focus:border-you focus:ring-2 focus:ring-you/30"
         {...inputProps}
       />
     </div>

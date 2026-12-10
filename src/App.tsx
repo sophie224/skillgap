@@ -21,7 +21,8 @@ export default function App() {
               <Route index element={<PlaceholderPage title="Dashboard" description="Job readiness, skill gap and today's plan." />} />
               <Route path="roadmap" element={<PlaceholderPage title="Roadmap" description="Your week-by-week learning plan." />} />
               <Route path="skills" element={<PlaceholderPage title="Skills" description="Your level vs. what jobs need." />} />
-              <Route path="jobs" element={<PlaceholderPage title="Saved jobs" description="Jobs you analyzed." />} />
+              <Route path="jobs" element={<PlaceholderPage title="Jobs" description="Jobs you saved and analyzed." />} />
+              <Route path="analyze" element={<PlaceholderPage title="Analyze a job" description="Paste a job posting to see your match and gaps." />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

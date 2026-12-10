@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Logo } from '../Logo'
 
 type Props = {
   title: string
@@ -10,25 +11,33 @@ type Props = {
 export function AuthCard({ title, subtitle, children, footer }: Props) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="flex flex-col justify-between gap-8 bg-ink px-6 py-8 text-white md:w-[44%] md:px-12 md:py-12">
-        <div className="text-2xl font-extrabold tracking-tight">
-          Skill<span className="text-lime">Gap</span>
-        </div>
-        <div className="hidden flex-col gap-4 md:flex">
-          <p className="max-w-md text-4xl leading-tight font-extrabold tracking-tight">
-            Paste a job. See your gaps. <span className="text-lime">Close them week by week.</span>
+      <aside className="flex flex-col justify-between gap-8 border-line px-6 py-8 md:w-[46%] md:border-r md:px-12 md:py-12">
+        <Logo />
+        <div className="hidden flex-col gap-6 md:flex">
+          <p className="max-w-lg font-display text-4xl leading-tight font-semibold tracking-tight">
+            Paste a job. See your gaps. <span className="text-you">Close them week by week.</span>
           </p>
-          <p className="max-w-sm text-on-ink-muted">
-            SkillGap compares your skills with real job postings and builds a learning plan around the gaps.
+          <p className="max-w-md text-muted">
+            SkillGap compares your skills with real job postings and builds a learning plan around what is missing.
           </p>
+          <div className="flex gap-5 text-sm text-muted">
+            <span className="flex items-center gap-2">
+              <span className="size-3 rounded-sm bg-you" />
+              You
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="size-3 rounded-sm border-2 border-dashed border-need" />
+              What the job needs
+            </span>
+          </div>
         </div>
-        <div className="hidden text-sm text-on-ink-muted md:block">Built with React and Supabase</div>
+        <div className="hidden font-mono text-xs text-muted md:block">React · TypeScript · Supabase</div>
       </aside>
 
       <main className="flex flex-1 items-center justify-center px-5 py-10">
-        <div className="flex w-full max-w-md flex-col gap-6 rounded-3xl bg-white p-7 md:p-9">
+        <div className="flex w-full max-w-md flex-col gap-6 rounded-3xl border border-line bg-surface p-7 md:p-9">
           <div className="flex flex-col gap-2">
-            <h1 className="text-3xl font-extrabold tracking-tight">{title}</h1>
+            <h1 className="font-display text-3xl font-semibold tracking-tight">{title}</h1>
             <p className="text-muted">{subtitle}</p>
           </div>
           {children}

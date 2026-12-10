@@ -40,7 +40,7 @@ export function SignUpPage() {
   }
 
   const loginLink = (
-    <Link to="/login" className="font-bold text-ink underline underline-offset-2">
+    <Link to="/login" className="font-bold text-you underline underline-offset-2 hover:text-you-hover">
       Log in
     </Link>
   )
@@ -48,7 +48,7 @@ export function SignUpPage() {
   if (sentTo) {
     return (
       <AuthCard title="Check your email" subtitle={`We sent a confirmation link to ${sentTo}. Open it to finish creating your account.`} footer={<>Already confirmed? {loginLink}</>}>
-        <div className="rounded-xl bg-have/15 px-4 py-3 text-sm font-semibold text-ink">Can't find it? Look in your spam folder.</div>
+        <div className="rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-success">Can't find it? Look in your spam folder.</div>
       </AuthCard>
     )
   }

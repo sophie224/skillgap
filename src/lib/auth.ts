@@ -25,8 +25,8 @@ export async function signUp(fullName: string, email: string, password: string) 
 export async function signOut() {
   const { error } = await supabase.auth.signOut()
   if (!error) return
-  await supabase.auth.signOut({ scope: 'local' })
-  throw new Error('Could not reach the server, so you were signed out on this device only.')
+  const local = await supabase.auth.signOut({ scope: 'local' })
+  if (local.error) throw new Error(local.error.message)
 }
 
 export function onSessionChange(callback: (session: Session | null) => void) {
