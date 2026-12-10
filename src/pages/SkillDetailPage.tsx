@@ -8,10 +8,13 @@ import { SkillsSkeleton } from '../components/skills/SkillsSkeleton'
 import { useSkillOverview } from '../hooks/useSkillOverview'
 import { fallbackTemplate, SKILL_TEMPLATES } from '../lib/roadmapTemplates'
 import { CATEGORY_LABELS } from '../lib/skills'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 export function SkillDetailPage() {
   const { skillId } = useParams()
   const { state, reload, setLevel } = useSkillOverview()
+  const loadedSkill = state.status === 'ready' ? state.data.skills.find((s) => String(s.id) === skillId) : undefined
+  usePageTitle(loadedSkill?.name ?? 'Skill')
   const [live, setLive] = useState<{ skillId: number; level: number } | null>(null)
 
   if (state.status === 'loading') return <SkillsSkeleton />

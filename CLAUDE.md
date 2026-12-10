@@ -17,7 +17,7 @@ The build plan and status live in `docs/ROADMAP.md`. The database design lives i
 
 - React 19, TypeScript (strict), Vite, Tailwind CSS v4, React Router v7
 - Supabase is the only backend: Postgres, Auth, Row Level Security, Edge Functions. There is no Node server.
-- Lint: oxlint. Tests: Vitest (added in step 8).
+- Lint: oxlint. Tests: Vitest + Testing Library (jsdom), files named `*.test.ts(x)` next to the code.
 - Deploy: Vercel (step 9).
 
 ## Commands
@@ -26,9 +26,10 @@ The build plan and status live in `docs/ROADMAP.md`. The database design lives i
 npm run dev      # start the app at http://localhost:5173
 npm run build    # type check (tsc -b) and build: run this to check your work
 npm run lint     # oxlint
+npm test -- --run  # Vitest, once
 ```
 
-Before saying a step is done, `npm run build` and `npm run lint` must pass.
+Before saying a step is done, `npm run build`, `npm run lint` and `npm test -- --run` must pass.
 
 ## Code rules
 

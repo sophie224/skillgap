@@ -12,8 +12,10 @@ import { StreakCard } from '../components/dashboard/StreakCard'
 import { WeekCard } from '../components/dashboard/WeekCard'
 import { useDashboard } from '../hooks/useDashboard'
 import { radarSkills } from '../lib/dashboard'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 export function DashboardPage() {
+  usePageTitle('Dashboard')
   const [searchParams, setSearchParams] = useSearchParams()
   const { state, reload, toggleTask, taskError, pendingIds } = useDashboard(searchParams.get('job'))
 

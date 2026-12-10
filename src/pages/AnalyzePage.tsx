@@ -8,6 +8,7 @@ import { SkillReview } from '../components/analyze/SkillReview'
 import { FormError } from '../components/auth/FormError'
 import { analyzeJob, createJob, getMySkills, listSkills, type SkillMention } from '../lib/api'
 import { segmentPosting, type ReviewSkill } from '../lib/match'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 const ADDED_SKILL_LEVEL = 70
 
@@ -20,6 +21,7 @@ type Review = {
 }
 
 export function AnalyzePage() {
+  usePageTitle('Analyze a job')
   const navigate = useNavigate()
   const [draft, setDraft] = useState<PostingDraft>({ title: '', company: '', url: '', text: '' })
   const [review, setReview] = useState<Review | null>(null)

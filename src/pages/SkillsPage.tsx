@@ -4,8 +4,10 @@ import { SkillListItem } from '../components/skills/SkillListItem'
 import { SkillsSkeleton } from '../components/skills/SkillsSkeleton'
 import { useSkillOverview } from '../hooks/useSkillOverview'
 import { buildSkillRows } from '../lib/skills'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 export function SkillsPage() {
+  usePageTitle('My skills')
   const { state, reload, setLevel } = useSkillOverview()
 
   if (state.status === 'loading') return <SkillsSkeleton />

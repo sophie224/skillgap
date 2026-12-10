@@ -19,6 +19,12 @@ cp .env.example .env   # then add your Supabase URL and publishable key
 npm run dev
 ```
 
+Run the tests:
+
+```bash
+npm test -- --run
+```
+
 In the Supabase dashboard, open **Authentication → URL Configuration**:
 
 - **Site URL:** `http://localhost:5173` (later: the Vercel address)

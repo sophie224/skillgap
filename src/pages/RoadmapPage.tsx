@@ -8,8 +8,10 @@ import { RoadmapSkeleton } from '../components/roadmap/RoadmapSkeleton'
 import { TaskItem } from '../components/roadmap/TaskItem'
 import { WeekTabs } from '../components/roadmap/WeekTabs'
 import { useRoadmap } from '../hooks/useRoadmap'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 export function RoadmapPage() {
+  usePageTitle('Roadmap')
   const { state, reload, toggleTask, pendingIds, taskError, create } = useRoadmap()
   const [building, setBuilding] = useState(false)
   const [selectedWeekId, setSelectedWeekId] = useState<string | null>(null)

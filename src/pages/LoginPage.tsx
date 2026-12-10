@@ -5,8 +5,10 @@ import { AuthCard } from '../components/auth/AuthCard'
 import { FormError } from '../components/auth/FormError'
 import { SubmitButton } from '../components/auth/SubmitButton'
 import { TextField } from '../components/auth/TextField'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 export function LoginPage() {
+  usePageTitle('Log in')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)

@@ -5,10 +5,12 @@ import { AuthCard } from '../components/auth/AuthCard'
 import { FormError } from '../components/auth/FormError'
 import { SubmitButton } from '../components/auth/SubmitButton'
 import { TextField } from '../components/auth/TextField'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 const MIN_PASSWORD_LENGTH = 8
 
 export function SignUpPage() {
+  usePageTitle('Sign up')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')

@@ -1,4 +1,5 @@
 import type { SkillImportance, TaskKind } from './database.types'
+import { matchScore } from './match'
 import { supabase } from './supabase'
 
 type SupabaseResult = { data: unknown; error: { message: string } | null }
@@ -165,21 +166,27 @@ export async function getActivity(fromDay: string) {
   return byDay
 }
 
-export async function getJobsWithScores(limit: number) {
-  const jobs = unwrap(
-    await supabase.from('jobs').select('id, title, company, created_at').order('created_at', { ascending: false }).limit(limit),
-  )
+export async function getJobsWithScores(limit?: number) {
+  const query = supabase.from('jobs').select('id, title, company, url, created_at').order('created_at', { ascending: false })
+  const jobs = unwrap(await (limit ? query.limit(limit) : query))
   if (jobs.length === 0) return []
 
   const ids = jobs.map((job) => job.id)
-  const gapRows = unwrap(await supabase.from('job_skill_gaps').select('job_id, gap').in('job_id', ids))
-  const scores = await Promise.all(ids.map((id) => getJobMatchScore(id)))
+  const gapRows = unwrap(
+    await supabase.from('job_skill_gaps').select('job_id, skill_id, skill_name, importance, required_level, user_level, gap').in('job_id', ids),
+  )
 
-  return jobs.map((job, index) => ({
-    ...job,
-    score: scores[index],
-    gapCount: gapRows.filter((row) => row.job_id === job.id && row.gap > 0).length,
-  }))
+  return jobs.map((job) => {
+    const rows = gapRows.filter((row) => row.job_id === job.id)
+    const skills = rows.map((row) => ({
+      skillId: row.skill_id,
+      name: row.skill_name,
+      importance: row.importance,
+      requiredLevel: row.required_level,
+      userLevel: row.user_level,
+    }))
+    return { ...job, score: matchScore(skills), gapCount: rows.filter((row) => row.gap > 0).length }
+  })
 }
 
 export type AnalyzedSkill = { skillId: number; name: string; importance: SkillImportance; requiredLevel: number }
