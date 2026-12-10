@@ -39,9 +39,9 @@ In the Supabase dashboard, open **Authentication → URL Configuration**:
 Deploy it once, and again after every change to the file. Either:
 
 - **Dashboard:** Supabase → Edge Functions → Deploy a new function → Via editor. Name it `analyze-job`,
-  paste the file, keep "Verify JWT" on, and deploy.
+  paste the file and deploy. Then in its **Settings**, turn **Verify JWT with legacy secret** off and save: the project signs logins with its new JWT key, and the function checks the user itself.
 - **CLI:** `brew install supabase/tap/supabase`, `supabase login`, then
-  `supabase functions deploy analyze-job --project-ref <your-project-ref>`.
+  `supabase functions deploy analyze-job --no-verify-jwt --project-ref <your-project-ref>`.
 
 ## Deploy on Vercel
 

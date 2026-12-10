@@ -13,4 +13,4 @@ We build one step at a time. After each step: review, commit, push.
 | 6 | **Roadmap page** | Week-by-week plan from the gaps using built-in task templates (`src/lib/roadmapTemplates.ts`), week tabs, tick tasks off | ✅ Done |
 | 7 | **Skill detail + My skills** | Sliders to set your level (auto-save), demand across saved jobs, per-skill page with jobs and resources | ✅ Done |
 | 8 | **Polish** | Jobs page, pages load on demand, skip link and page titles, 23 Vitest tests (`npm test`) | ✅ Done |
-| 9 | Deploy | Frontend on Vercel, environment variables, Supabase auth URLs, README with screenshots | |
+| 9 | Deploy | Frontend on Vercel, environment variables, Supabase auth URLs, README with screenshots | ✅ Done (https://skillgap-alpha.vercel.app) |

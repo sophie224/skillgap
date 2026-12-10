@@ -109,6 +109,16 @@ Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405)
 
+  const authorization = request.headers.get('Authorization')
+  const apiKey = request.headers.get('apikey') ?? Deno.env.get('SUPABASE_ANON_KEY')
+  if (!authorization || !apiKey) return json({ error: 'Please log in again.' }, 401)
+
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, apiKey, {
+    global: { headers: { Authorization: authorization } },
+  })
+  const { data: userData, error: userError } = await supabase.auth.getUser(authorization.replace(/^Bearer\s+/i, ''))
+  if (userError || !userData.user) return json({ error: 'Please log in again.' }, 401)
+
   let text: unknown
   try {
     ;({ text } = await request.json())
@@ -117,10 +127,6 @@ Deno.serve(async (request) => {
   }
   if (typeof text !== 'string' || text.trim().length === 0) return json({ error: 'The posting text is empty.' }, 400)
   if (text.length > MAX_TEXT_LENGTH) return json({ error: `The posting is too long. The limit is ${MAX_TEXT_LENGTH} characters.` }, 400)
-
-  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
-    global: { headers: { Authorization: request.headers.get('Authorization') ?? '' } },
-  })
 
   const { data: skills, error } = await supabase.from('skills').select('id, name, slug')
   if (error) return json({ error: error.message }, 500)
