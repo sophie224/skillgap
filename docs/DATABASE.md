@@ -58,6 +58,7 @@ Pages call these functions. They never use `supabase` directly.
 | `getJobSkillGaps(jobId)` | Dashboard arcs, Skill detail | `job_skill_gaps` view |
 | `getJobMatchScore(jobId)` | Dashboard readiness | `rpc('job_match_score')` |
 | `getActiveRoadmap()` | Dashboard, Roadmap | `roadmaps` with weeks and tasks nested |
+| `getJobsWithScores(limit)` | Dashboard saved jobs | latest `jobs` + `job_skill_gaps` + `rpc('job_match_score')` per job |
 | `createRoadmap(…)` | After analyzing a job | `roadmaps` + `roadmap_weeks` + `tasks` insert |
 | `setTaskDone(taskId, done)` | Task checkboxes | `rpc('complete_task')` |
 | `getStreak()` | Streak card | `rpc('current_streak')` |

@@ -153,3 +153,20 @@ export async function getActivity(fromDay: string) {
   for (const row of rows) byDay.set(row.day, (byDay.get(row.day) ?? 0) + row.minutes)
   return byDay
 }
+
+export async function getJobsWithScores(limit: number) {
+  const jobs = unwrap(
+    await supabase.from('jobs').select('id, title, company, created_at').order('created_at', { ascending: false }).limit(limit),
+  )
+  if (jobs.length === 0) return []
+
+  const ids = jobs.map((job) => job.id)
+  const gapRows = unwrap(await supabase.from('job_skill_gaps').select('job_id, gap').in('job_id', ids))
+  const scores = await Promise.all(ids.map((id) => getJobMatchScore(id)))
+
+  return jobs.map((job, index) => ({
+    ...job,
+    score: scores[index],
+    gapCount: gapRows.filter((row) => row.job_id === job.id && row.gap > 0).length,
+  }))
+}

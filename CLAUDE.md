@@ -5,10 +5,13 @@ The build plan and status live in `docs/ROADMAP.md`. The database design lives i
 
 ## How to work with me
 
-- I am building this to learn. Work **one step at a time** from `docs/ROADMAP.md`.
-- After each step: explain what you did and how, in simple English (English is not my first language), then **stop and wait** until I say "continue".
-- Do not start the next roadmap step on your own.
-- Do not commit or push until I say so. When I do, use the message format `Step N: short description` (see `git log`).
+- I am building this to learn. Work through `docs/ROADMAP.md` **one step at a time, in order**.
+- After building a step, without waiting for me:
+  1. Run `/code-review` on the step's changes and fix every finding.
+  2. Run `/finish-step`: build, lint, update docs, commit as `Step N: short description` (see `git log`), push to `origin main`.
+  3. Give me a short summary in simple English (English is not my first language): what was built, which files changed, how it works, and anything I must do myself.
+  4. Start the next step with `/next-step`.
+- Stop and ask me only when a step needs something only I can do (run SQL in Supabase, deploy a function, add a secret, sign in, approve a new library) or a real decision.
 
 ## Stack
 

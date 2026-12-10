@@ -8,7 +8,7 @@ We build one step at a time. After each step: review, commit, push.
 | 2 | **Database + data API** | Postgres tables, Row Level Security, views and functions, typed data functions in `src/lib/api.ts` | ✅ Done |
 | 3 | **Supabase project + auth** | Project created and migration run. Sign up / log in pages, protected routes, sign out | ✅ Done |
 | 3b | **New look: Night Shift** | Dark theme, top bar instead of sidebar, Unbounded / Inter / JetBrains Mono, orange = you, blue = job | ✅ Done |
-| 4 | Dashboard page | Skill shape radar, match score, gaps biggest first, today's plan, saved jobs, streak, all from real data | |
+| 4 | **Dashboard page** | Skill shape radar, match score, gaps biggest first, this week's tasks, saved jobs, streak, all from real data. Demo data in `supabase/seed/` | ✅ Done |
 | 5 | Analyze a job | Paste a posting → a Supabase Edge Function finds the skills → Posting X-ray highlights them → save job + match score | |
 | 6 | Roadmap page | Generate a week-by-week plan from the gaps, week tabs, tick tasks off | |
 | 7 | Skill detail + My skills | Your level vs. job, demand across saved jobs, set your own skill levels | |

@@ -3,6 +3,7 @@ import { AuthProvider } from './auth/AuthProvider'
 import { GuestOnly } from './components/auth/GuestOnly'
 import { RequireAuth } from './components/auth/RequireAuth'
 import { AppLayout } from './components/layout/AppLayout'
+import { DashboardPage } from './pages/DashboardPage'
 import { LoginPage } from './pages/LoginPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { SignUpPage } from './pages/SignUpPage'
@@ -18,7 +19,7 @@ export default function App() {
           </Route>
           <Route element={<RequireAuth />}>
             <Route element={<AppLayout />}>
-              <Route index element={<PlaceholderPage title="Dashboard" description="Job readiness, skill gap and today's plan." />} />
+              <Route index element={<DashboardPage />} />
               <Route path="roadmap" element={<PlaceholderPage title="Roadmap" description="Your week-by-week learning plan." />} />
               <Route path="skills" element={<PlaceholderPage title="Skills" description="Your level vs. what jobs need." />} />
               <Route path="jobs" element={<PlaceholderPage title="Jobs" description="Jobs you saved and analyzed." />} />

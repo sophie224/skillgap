@@ -25,6 +25,14 @@ In the Supabase dashboard, open **Authentication → URL Configuration**:
 - **Redirect URLs:** add `http://localhost:5173` and `http://localhost:5174`, and later the Vercel address.
   The confirmation email link only goes back to the app if its address is in this list.
 
+## Demo data
+
+Until you can analyze jobs in the app, you can fill your own account with sample data to see the dashboard:
+
+1. Sign up in the app and confirm your email.
+2. Open `supabase/seed/demo_dashboard.sql`, replace `YOUR_EMAIL_HERE` with your email.
+3. Paste it into the Supabase SQL editor and run it **once**. It adds 3 jobs, your skill levels, 12 weeks of study activity and, if you have no active roadmap yet, a demo roadmap.
+
 ## Project structure
 
 ```
@@ -40,6 +48,7 @@ src/
     database.types.ts  TypeScript types for the database
   pages/               One file per page
 supabase/migrations/   Database schema (SQL)
+supabase/seed/         Demo data for trying the app
 docs/                  Build plan and database docs
 ```
 

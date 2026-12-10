@@ -12,4 +12,7 @@ description: Start the next step of the SkillGap build plan in docs/ROADMAP.md. 
 5. Build only this step. Keep the task list updated.
 6. Check: `npm run build` and `npm run lint` must pass. If the step has UI, open it in the browser (`npm run dev`) and look at it.
 7. Update the step's status in `docs/ROADMAP.md`.
-8. Explain in simple English: what you made, which files changed, and how it works. Then stop and wait for the user. Do not commit; the user runs `/finish-step` for that.
+8. Run `/code-review` on the step's changes and fix every finding (report the outcomes).
+9. Run `/finish-step` to commit and push.
+10. Give the user a short summary in simple English: what you made, which files changed, how it works, and anything they must do themselves.
+11. Start the next step with `/next-step`, unless this step is blocked on something only the user can do. Then stop and ask.

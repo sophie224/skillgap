@@ -1,7 +1,6 @@
 ---
 name: finish-step
-description: Check, document, commit and push a finished SkillGap roadmap step.
-disable-model-invocation: true
+description: Check, document, commit and push a finished SkillGap roadmap step. Use after a step is built and its code review is fixed.
 ---
 
 # Finish a roadmap step
