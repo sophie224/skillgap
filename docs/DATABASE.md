@@ -45,6 +45,8 @@ auth.users (Supabase) ──1:1── profiles
 | `complete_task(task_id, done)` | function | Ticks a task and logs the study time in one call |
 | `seed_demo_data(user_id)` | function (internal) | Fills a guest demo account with example skills, 3 jobs, a roadmap and 12 weeks of activity. Runs from the `seed_demo_on_anonymous_signup` trigger when a guest signs in; nobody can call it from the browser. |
 
+| `delete_old_demo_users()` | function (internal) | Deletes guest demo accounts older than 7 days; their data goes with them. Runs every Monday at 03:00 UTC from the pg_cron job `delete-old-demo-users`. |
+
 `skills` is read-only for users: the open insert policy was removed in `20261210120000_demo_data.sql`.
 
 ## Data API (`src/lib/api.ts`)

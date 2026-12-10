@@ -55,7 +55,9 @@ Deploy it once, and again after every change to the file. Either:
 
 The login page has **Try the demo, no sign-up**. It signs the visitor in as a private guest (Supabase anonymous sign-in), and a database trigger fills that guest account with example skills, 3 jobs, a roadmap and a study streak. Every visitor gets their own copy, so nobody can break the demo for the next person.
 
-Setup, once: run `supabase/migrations/20261210120000_demo_data.sql` in the SQL editor, then turn on **Authentication → Sign In / Providers → Allow anonymous sign-ins**.
+Setup, once: run `supabase/migrations/20261210120000_demo_data.sql` and `20261210130000_demo_cleanup.sql` in the SQL editor, then turn on **Authentication → Sign In / Providers → Allow anonymous sign-ins**.
+
+Guest accounts older than 7 days are deleted every Monday at 03:00 UTC by a pg_cron job (`delete-old-demo-users`).
 
 ## Demo data
 

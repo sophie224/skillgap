@@ -23,19 +23,16 @@ begin
   join public.skills s on s.slug = v.slug
   on conflict (user_id, skill_id) do update set level = excluded.level, updated_at = now();
 
-  insert into public.jobs (user_id, title, company, url, description)
-  values (v_user, 'Frontend Developer', 'Acme', 'https://example.com/demo/acme',
-          'Demo job: build screens in React and TypeScript, cover them with automated tests, write SQL queries.')
+  insert into public.jobs (user_id, title, company, description)
+  values (v_user, 'Frontend Developer', 'Acme', 'Demo job: build screens in React and TypeScript, cover them with automated tests, write SQL queries.')
   returning id into v_job_1;
 
-  insert into public.jobs (user_id, title, company, url, description)
-  values (v_user, 'React Engineer', 'Nordlight', 'https://example.com/demo/nordlight',
-          'Demo job: React, TypeScript, Tailwind CSS and accessibility.')
+  insert into public.jobs (user_id, title, company, description)
+  values (v_user, 'React Engineer', 'Nordlight', 'Demo job: React, TypeScript, Tailwind CSS and accessibility.')
   returning id into v_job_2;
 
-  insert into public.jobs (user_id, title, company, url, description)
-  values (v_user, 'Full-stack Developer', 'Kettle', 'https://example.com/demo/kettle',
-          'Demo job: React, Node.js, PostgreSQL, Docker and CI/CD.')
+  insert into public.jobs (user_id, title, company, description)
+  values (v_user, 'Full-stack Developer', 'Kettle', 'Demo job: React, Node.js, PostgreSQL, Docker and CI/CD.')
   returning id into v_job_3;
 
   insert into public.job_skills (job_id, skill_id, required_level, importance)
