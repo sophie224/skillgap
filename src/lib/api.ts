@@ -203,3 +203,15 @@ export async function analyzeJob(text: string): Promise<JobAnalysis> {
 export async function archiveOtherRoadmaps(keepRoadmapId: string) {
   unwrap(await supabase.from('roadmaps').update({ status: 'archived' }).eq('status', 'active').neq('id', keepRoadmapId))
 }
+
+export async function getSkillOverview() {
+  const [skills, mine, jobs, demand] = await Promise.all([
+    listSkills(),
+    getMySkills(),
+    listJobs(),
+    supabase.from('job_skill_gaps').select('job_id, skill_id, required_level, importance').then(unwrap),
+  ])
+  const levels = new Map<number, number>()
+  for (const row of mine) if (row.skill) levels.set(row.skill.id, row.level)
+  return { skills, levels, jobs, demand }
+}

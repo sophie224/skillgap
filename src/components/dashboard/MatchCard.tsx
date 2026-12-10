@@ -34,7 +34,9 @@ export function MatchCard({ score, gaps, week }: Props) {
               <li key={gap.skill_id} className="flex flex-col gap-2">
                 <div className="flex flex-wrap justify-between gap-2 text-[15px]">
                   <span className="font-semibold">
-                    {gap.skill_name}{' '}
+                    <Link to={`/skills/${gap.skill_id}`} className="hover:text-you focus-visible:outline-2 focus-visible:outline-you">
+                      {gap.skill_name}
+                    </Link>{' '}
                     <span className="text-xs font-medium text-muted">{gap.importance === 'required' ? 'required' : 'nice to have'}</span>
                   </span>
                   <span className="font-mono text-sm text-muted" title="Rough estimate of study time">

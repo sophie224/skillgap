@@ -11,6 +11,6 @@ We build one step at a time. After each step: review, commit, push.
 | 4 | **Dashboard page** | Skill shape radar, match score, gaps biggest first, this week's tasks, saved jobs, streak, all from real data. Demo data in `supabase/seed/` | ✅ Done |
 | 5 | **Analyze a job** | Paste a posting → a Supabase Edge Function finds the skills → Posting X-ray highlights them → save job + match score | ✅ Done (deploy `analyze-job` to use it) |
 | 6 | **Roadmap page** | Week-by-week plan from the gaps using built-in task templates (`src/lib/roadmapTemplates.ts`), week tabs, tick tasks off | ✅ Done |
-| 7 | Skill detail + My skills | Your level vs. job, demand across saved jobs, set your own skill levels | |
+| 7 | **Skill detail + My skills** | Sliders to set your level (auto-save), demand across saved jobs, per-skill page with jobs and resources | ✅ Done |
 | 8 | Polish | Loading / empty / error states, mobile layout, accessibility, tests with Vitest | |
 | 9 | Deploy | Frontend on Vercel, environment variables, Supabase auth URLs, README with screenshots | |

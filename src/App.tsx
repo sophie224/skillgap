@@ -9,6 +9,8 @@ import { LoginPage } from './pages/LoginPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { RoadmapPage } from './pages/RoadmapPage'
 import { SignUpPage } from './pages/SignUpPage'
+import { SkillDetailPage } from './pages/SkillDetailPage'
+import { SkillsPage } from './pages/SkillsPage'
 
 export default function App() {
   return (
@@ -23,7 +25,8 @@ export default function App() {
             <Route element={<AppLayout />}>
               <Route index element={<DashboardPage />} />
               <Route path="roadmap" element={<RoadmapPage />} />
-              <Route path="skills" element={<PlaceholderPage title="Skills" description="Your level vs. what jobs need." />} />
+              <Route path="skills" element={<SkillsPage />} />
+              <Route path="skills/:skillId" element={<SkillDetailPage />} />
               <Route path="jobs" element={<PlaceholderPage title="Jobs" description="Jobs you saved and analyzed." />} />
               <Route path="analyze" element={<AnalyzePage />} />
             </Route>
