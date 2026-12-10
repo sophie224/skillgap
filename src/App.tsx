@@ -3,6 +3,7 @@ import { AuthProvider } from './auth/AuthProvider'
 import { GuestOnly } from './components/auth/GuestOnly'
 import { RequireAuth } from './components/auth/RequireAuth'
 import { AppLayout } from './components/layout/AppLayout'
+import { AnalyzePage } from './pages/AnalyzePage'
 import { DashboardPage } from './pages/DashboardPage'
 import { LoginPage } from './pages/LoginPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
@@ -23,7 +24,7 @@ export default function App() {
               <Route path="roadmap" element={<PlaceholderPage title="Roadmap" description="Your week-by-week learning plan." />} />
               <Route path="skills" element={<PlaceholderPage title="Skills" description="Your level vs. what jobs need." />} />
               <Route path="jobs" element={<PlaceholderPage title="Jobs" description="Jobs you saved and analyzed." />} />
-              <Route path="analyze" element={<PlaceholderPage title="Analyze a job" description="Paste a job posting to see your match and gaps." />} />
+              <Route path="analyze" element={<AnalyzePage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

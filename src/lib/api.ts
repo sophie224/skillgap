@@ -63,11 +63,13 @@ export async function createJob(job: { title: string; company?: string; url?: st
   const saved = unwrap(await supabase.from('jobs').insert({ ...job, user_id: userId }).select().single())
 
   if (skills.length > 0) {
-    unwrap(
-      await supabase.from('job_skills').insert(
-        skills.map((s) => ({ job_id: saved.id, skill_id: s.skillId, required_level: s.requiredLevel, importance: s.importance })),
-      ),
-    )
+    const { error } = await supabase
+      .from('job_skills')
+      .insert(skills.map((s) => ({ job_id: saved.id, skill_id: s.skillId, required_level: s.requiredLevel, importance: s.importance })))
+    if (error) {
+      await supabase.from('jobs').delete().eq('id', saved.id)
+      throw new Error(error.message)
+    }
   }
   return saved
 }
@@ -169,4 +171,22 @@ export async function getJobsWithScores(limit: number) {
     score: scores[index],
     gapCount: gapRows.filter((row) => row.job_id === job.id && row.gap > 0).length,
   }))
+}
+
+export type AnalyzedSkill = { skillId: number; name: string; importance: SkillImportance; requiredLevel: number }
+export type SkillMention = { start: number; end: number; skillId: number }
+export type JobAnalysis = { title: string; skills: AnalyzedSkill[]; mentions: SkillMention[] }
+
+export async function analyzeJob(text: string): Promise<JobAnalysis> {
+  const { data, error } = await supabase.functions.invoke<JobAnalysis>('analyze-job', { body: { text } })
+  if (error) {
+    const response: unknown = 'context' in error ? error.context : null
+    if (response instanceof Response) {
+      const body = await response.json().catch(() => null)
+      if (body && typeof body.error === 'string') throw new Error(body.error)
+    }
+    throw new Error('Could not analyze the posting. Is the analyze-job function deployed?')
+  }
+  if (!data) throw new Error('The analysis came back empty.')
+  return data
 }

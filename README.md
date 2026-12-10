@@ -25,6 +25,18 @@ In the Supabase dashboard, open **Authentication → URL Configuration**:
 - **Redirect URLs:** add `http://localhost:5173` and `http://localhost:5174`, and later the Vercel address.
   The confirmation email link only goes back to the app if its address is in this list.
 
+## Edge Function: analyze-job
+
+`supabase/functions/analyze-job/index.ts` reads a job posting and finds the skills it asks for
+(by name and common other names, for example "Jest" → Testing). The Analyze page calls it.
+
+Deploy it once, and again after every change to the file. Either:
+
+- **Dashboard:** Supabase → Edge Functions → Deploy a new function → Via editor. Name it `analyze-job`,
+  paste the file, keep "Verify JWT" on, and deploy.
+- **CLI:** `brew install supabase/tap/supabase`, `supabase login`, then
+  `supabase functions deploy analyze-job --project-ref <your-project-ref>`.
+
 ## Demo data
 
 Until you can analyze jobs in the app, you can fill your own account with sample data to see the dashboard:
@@ -49,6 +61,7 @@ src/
   pages/               One file per page
 supabase/migrations/   Database schema (SQL)
 supabase/seed/         Demo data for trying the app
+supabase/functions/    Edge Functions (analyze-job)
 docs/                  Build plan and database docs
 ```
 
