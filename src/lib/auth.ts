@@ -33,3 +33,10 @@ export function onSessionChange(callback: (session: Session | null) => void) {
   const { data } = supabase.auth.onAuthStateChange((_event, session) => callback(session))
   return () => data.subscription.unsubscribe()
 }
+
+export const DEMO_NAME = 'Demo Recruiter'
+
+export async function startDemo() {
+  const { error } = await supabase.auth.signInAnonymously({ options: { data: { full_name: DEMO_NAME } } })
+  if (error) throw new Error(error.message)
+}

@@ -49,7 +49,7 @@ export function SignUpPage() {
 
   if (sentTo) {
     return (
-      <AuthCard title="Check your email" subtitle={`We sent a confirmation link to ${sentTo}. Open it to finish creating your account.`} footer={<>Already confirmed? {loginLink}</>}>
+      <AuthCard title="Check your email" subtitle={`We sent a confirmation link to ${sentTo}. Open it to finish creating your account.`} footer={<>Already confirmed? {loginLink}</>} showDemo={false}>
         <div className="rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-semibold text-success">Can't find it? Look in your spam folder.</div>
       </AuthCard>
     )

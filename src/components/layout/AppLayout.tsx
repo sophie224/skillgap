@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
+import { DemoBanner } from './DemoBanner'
 import { PageSpinner } from './PageSpinner'
 import { TopBar } from './TopBar'
 
@@ -13,6 +14,7 @@ export function AppLayout() {
         Skip to content
       </a>
       <TopBar />
+      <DemoBanner />
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1360px] flex-1 px-5 py-8 focus:outline-none md:px-10 md:py-9">
         <Suspense fallback={<PageSpinner />}>
           <Outlet />

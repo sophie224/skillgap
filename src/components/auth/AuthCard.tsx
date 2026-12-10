@@ -1,14 +1,16 @@
 import type { ReactNode } from 'react'
 import { Logo } from '../Logo'
+import { DemoButton } from './DemoButton'
 
 type Props = {
   title: string
   subtitle: string
   children: ReactNode
   footer: ReactNode
+  showDemo?: boolean
 }
 
-export function AuthCard({ title, subtitle, children, footer }: Props) {
+export function AuthCard({ title, subtitle, children, footer, showDemo = true }: Props) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="flex flex-col justify-between gap-8 border-line px-6 py-8 md:w-[46%] md:border-r md:px-12 md:py-12">
@@ -41,6 +43,7 @@ export function AuthCard({ title, subtitle, children, footer }: Props) {
             <p className="text-muted">{subtitle}</p>
           </div>
           {children}
+          {showDemo && <DemoButton />}
           <div className="text-center text-sm text-muted">{footer}</div>
         </div>
       </main>

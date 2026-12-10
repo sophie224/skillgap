@@ -43,6 +43,9 @@ auth.users (Supabase) ──1:1── profiles
 | `job_match_score(job_id)` | function | Match % for a job. Required skills count double. |
 | `current_streak()` | function | Days in a row you studied |
 | `complete_task(task_id, done)` | function | Ticks a task and logs the study time in one call |
+| `seed_demo_data(user_id)` | function (internal) | Fills a guest demo account with example skills, 3 jobs, a roadmap and 12 weeks of activity. Runs from the `seed_demo_on_anonymous_signup` trigger when a guest signs in; nobody can call it from the browser. |
+
+`skills` is read-only for users: the open insert policy was removed in `20261210120000_demo_data.sql`.
 
 ## Data API (`src/lib/api.ts`)
 
